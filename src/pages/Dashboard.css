@@ -1,0 +1,133 @@
+/* src/pages/Dashboard.css — Dashboard-specific styles */
+
+.dashboard-top-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+
+@media (max-width: 1400px) {
+  .dashboard-top-row { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 700px) {
+  .dashboard-top-row { grid-template-columns: 1fr; }
+  .dashboard-grid { grid-template-columns: 1fr !important; }
+}
+
+/* Score breakdown rows */
+.score-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-light);
+}
+
+.score-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Risk display */
+.risk-display {
+  display: flex;
+  flex-direction: column;
+}
+
+.risk-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.9rem;
+  border-radius: var(--radius-full);
+  font-size: 0.82rem;
+  font-weight: 700;
+  width: fit-content;
+}
+
+.risk-badge.risk-low { background: var(--success-glow); color: var(--success-light); }
+.risk-badge.risk-moderate { background: var(--warning-glow); color: var(--warning-light); }
+.risk-badge.risk-high { background: var(--danger-glow); color: var(--danger-light); }
+
+.risk-factor {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  margin-bottom: 0.5rem;
+}
+
+.risk-suggestion {
+  padding: 0.6rem 0.75rem;
+  background: var(--bg-secondary);
+  border-left: 3px solid var(--primary);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+/* Probability display */
+.probability-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.5rem 0;
+}
+
+.probability-value {
+  font-family: 'Outfit', sans-serif;
+  font-size: 4rem;
+  font-weight: 800;
+  color: white;
+  line-height: 1;
+  text-shadow: 0 4px 20px rgba(0,0,0,0.2);
+}
+
+.prob-breakdown {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255,255,255,0.15);
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.prob-row {
+  display: flex;
+  justify-content: space-between;
+}
+
+/* Consistency metrics */
+.consistency-metrics {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.c-metric {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.c-metric-label {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  width: 90px;
+  flex-shrink: 0;
+}
+
+.c-metric-value {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  width: 55px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.c-metric .progress-bar { flex: 1; }
